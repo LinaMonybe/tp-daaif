@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Formulaire d'inscription</title>
+</head>
+
+<body>
+
+<h1>Formulaire d'inscription</h1>
+
+<form>
+
+<fieldset>
+<legend>Informations personnelles</legend>
+
+<label>Nom :</label><br>
+<input type="text" name="nom" required autocomplete="family-name"><br><br>
+
+<label>Prénom :</label><br>
+<input type="text" name="prenom" required autocomplete="given-name"><br><br>
+
+<label>Email :</label><br>
+<input type="email" name="email" required autocomplete="email"><br><br>
+
+<label>Téléphone :</label><br>
+<input type="tel" name="telephone"
+pattern="^(\+33|0)[1-9](\d{2}){4}$"
+placeholder="+3312345678"
+required
+title="Entrez un numéro français valide"><br><br>
+
+<label>Date de naissance :</label><br>
+<input type="date" name="naissance" required><br><br>
+
+</fieldset>
+
+
+<fieldset>
+<legend>Sécurité</legend>
+
+<label>Mot de passe :</label><br>
+<input type="password"
+name="password"
+pattern="(?=.*[A-Z])(?=.*[0-9]).{8,}"
+title="Au moins 8 caractères, 1 majuscule et 1 chiffre"
+required
+autocomplete="new-password"><br><br>
+
+<label>Confirmer mot de passe :</label><br>
+<input type="password" name="confirm_password" required><br><br>
+
+</fieldset>
+
+
+<fieldset>
+<legend>Profil</legend>
+
+<label>Pays :</label><br>
+<input list="pays" name="pays" required autocomplete="country">
+<datalist id="pays">
+<option value="France">
+<option value="Maroc">
+<option value="Canada">
+<option value="Belgique">
+</datalist>
+<br><br>
+
+<label>Genre :</label><br>
+<input type="radio" name="genre" value="homme" required> Homme
+<input type="radio" name="genre" value="femme"> Femme
+<input type="radio" name="genre" value="autre"> Autre
+<br><br>
+
+<label>Centres d'intérêt :</label><br>
+<input type="checkbox" name="interet" value="sport"> Sport
+<input type="checkbox" name="interet" value="musique"> Musique
+<input type="checkbox" name="interet" value="tech"> Technologie
+<input type="checkbox" name="interet" value="voyage"> Voyage
+<br><br>
+
+<label>Biographie :</label><br>
+<textarea name="bio" maxlength="200" rows="4" cols="30"
+placeholder="Parlez un peu de vous..."></textarea>
+<br><br>
+
+<label>Photo de profil :</label><br>
+<input type="file" name="photo" accept="image/*">
+<br><br>
+
+</fieldset>
+
+
+<fieldset>
+<legend>Conditions</legend>
+
+<input type="checkbox" required>
+J'accepte les conditions générales d'utilisation
+<br><br>
+
+</fieldset>
+
+<button type="submit">S'inscrire</button>
+
+</form>
+
+</body>
+</html>
